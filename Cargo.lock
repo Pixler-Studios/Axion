@@ -11,13 +11,8 @@ name = "axion-core"
 version = "0.1.0"
 dependencies = [
  "axion-api",
- "axion-data",
  "axion-protocol",
 ]
-
-[[package]]
-name = "axion-data"
-version = "0.1.0"
 
 [[package]]
 name = "axion-example-event-plugin"
@@ -52,13 +47,6 @@ version = "0.1.0"
 dependencies = [
  "axion-core",
  "axion-protocol",
-]
-
-[[package]]
-name = "axion-vanilla"
-version = "0.1.0"
-dependencies = [
- "axion-data",
 ]
 
 [[package]]

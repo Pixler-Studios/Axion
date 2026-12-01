@@ -47,6 +47,7 @@ The workspace members are:
 | `axion-api` | `axion-api` | Stable plugin surface: native `Plugin` trait, event registry, frozen C ABI v1, `export_plugin!`. No dependency on `axion-core` or `axion-protocol`. Rustdoc: `axion_api`. |
 | `axion-protocol` | `axion-protocol` | VarInt framing, Java network NBT, compression/crypto FFI, 26.3 packet ids and builders, vendored registry blob. No sockets or server state. Rustdoc: `axion_protocol`. |
 | `axion-core` | `axion-core` | Runtime: config parser, Mojang auth, connection state machine, tick loop, shared state, plugin managers. Rustdoc: `axion_core`. |
+| `axion-worldgen` | `axion-worldgen` | Seeded noise terrain generator and the default server generator. Rustdoc: `axion_worldgen`. |
 | `axion-server` | `axion-server` | Thin CLI binary `axion`. Rustdoc for the binary crate: `axion`. |
 | `axion-tools` | `axion-tools` | Rust-only `gen_registries`, `packet_ids` and `smoke_test` binaries plus their library modules. Rustdoc: `axion_tools`. |
 | `examples/hello-plugin` | `axion-example-hello-plugin` | Minimal `cdylib` using `export_plugin!`; `cargo build --release --workspace` produces `target/release/libaxion_example_hello_plugin.so`. |

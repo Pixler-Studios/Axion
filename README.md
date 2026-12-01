@@ -19,7 +19,10 @@ Axion is an experimental Minecraft Java **26.3** (protocol **777**) server writt
 - Rust and low-level C only; no Python or other interpreted tooling in the supported workflow
 - System libraries zlib (`libz`), OpenSSL (`libcrypto`) and libcurl, with development headers for linking; dynamic plugin loading also links libdl
 - Linux for dynamic plugin loading via `dlopen` (the test suite itself is portable)
-- **First build only:** `curl`, Java 25+ and network access. `axion-data`'s build script downloads Mojang's official 26.3 `server.jar` (SHA-1 pinned), runs its built-in data generator, and caches the output in `target/vanilla-26.3/`; nothing from Mojang is committed. Offline: set `AXION_VANILLA_JAR=<server.jar>` or `AXION_VANILLA_DATA=<generator output dir>`.
+
+The build does not download or run Mojang software. The block states used by the
+built-in generator are a small curated table in `axion-core`; the vendored 26.3
+registry blob is already checked in.
 
 Exact link names, example development packages and verification commands are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -108,6 +111,7 @@ cargo run --release -p axion-server -- -c configs/offline.toml
 | `axion-api` | Stable plugin surface: event registry, native `Plugin` trait, frozen C ABI v1, `export_plugin!` |
 | `axion-protocol` | VarInt framing, Java NBT, 26.3 packet ids/builders/parsers, vendored registry blob |
 | `axion-core` | Server runtime, TCP state machine, tick loop, shared state, plugin managers |
+| `axion-worldgen` | Seeded noise terrain generator used by the default server |
 | `axion-server` | Thin binary and CLI |
 | `axion-tools` | Rust registry generator, end-to-end smoke test and synthetic-client load generator binaries |
 | `examples/hello-plugin` | `cdylib` using `export_plugin!` and registering `/helloplugin` |
@@ -165,7 +169,7 @@ Tooling follows the Rust/low-level C-only policy: no Python or other interpreted
 
 Axion 0.1 is a networking/runtime foundation, not a full survival server:
 
-- Empty, fully lit flat chunks; no terrain generation or block persistence.
+- Generated terrain is not persisted; caves, trees and structures are still missing.
 - One overworld dimension and a fixed spawn at `(0.5, 64, 0.5)`.
 - Chat is plain-text broadcast; no signed chat, commands or permissions.
 - Offline login accepts any username (the UUID is derived from the name) and does not verify identity with Mojang.

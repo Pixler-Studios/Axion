@@ -16,16 +16,9 @@ binaries are redistributed. The repository does not record an upstream URL or
 capture hash for these snapshots; see COMPATIBILITY.md for verification commands
 and the upgrade checklist.
 
-Build-time vanilla data (`axion-data`)
---------------------------------------
-
-The block-state registry and worldgen data (noise settings, density functions,
-surface rules, biomes, features, structures, tags and biome parameters) are not
-in this repository. `axion-data/build.rs` downloads Mojang's official 26.3
-`server.jar` from Mojang's CDN, verifies its SHA-1, runs Mojang's own data
-generator locally and embeds the resulting JSON into the compiled binary.
-Compiled Axion binaries therefore contain data generated from Mojang's game;
-check Mojang's EULA and usage guidelines before redistributing such binaries.
+The build does not download or run Mojang's `server.jar`. The built-in world
+generator uses a small curated table of 26.3 block states in `axion-core`; no
+Mojang-generated worldgen data is bundled.
 
 Minecraft is a trademark of Mojang Studios. Axion is an independent,
 non-official server implementation and is not affiliated with or endorsed by

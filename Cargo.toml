@@ -3,8 +3,6 @@ resolver = "2"
 members = [
     "axion-api",
     "axion-protocol",
-    "axion-data",
-    "axion-vanilla",
     "axion-core",
     "axion-worldgen",
     "axion-server",
