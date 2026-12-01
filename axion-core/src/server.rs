@@ -3091,7 +3091,7 @@ mod tests {
             "worlds/world",
             "worlds/nether",
             "worlds/end",
-            "players",
+            "worlds/data",
             "plugins",
             "logs",
             "backups",

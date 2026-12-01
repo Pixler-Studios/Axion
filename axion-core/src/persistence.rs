@@ -24,7 +24,7 @@ pub const PLAYER_MAGIC: &[u8; 8] = b"AXIONPLR";
 /// Version of the hand-encoded player record layout.
 pub const PLAYER_FORMAT_VERSION: u32 = 1;
 /// Directory inside the data root that holds player records.
-pub const PLAYERS_DIR: &str = "players";
+pub const PLAYERS_DIR: &str = "worlds/data";
 
 const HEADER_LEN: usize = 8 + 4 + 4 + 4;
 const MAX_PLAYER_FILE_LEN: usize = 4 * 1024 * 1024;
@@ -358,6 +358,7 @@ pub fn prepare_data_paths(config: &ServerConfig) -> Result<(), String> {
         "worlds/world",
         "worlds/nether",
         "worlds/end",
+        "worlds/data",
         PLAYERS_DIR,
         "plugins",
         "logs",
@@ -996,7 +997,9 @@ fn validate_snapshot(relative: &str, bytes: &[u8]) -> Result<(), String> {
             }
             Ok(())
         }
-        _ if relative.starts_with("players/") && relative.ends_with(".bin") => {
+        _ if (relative.starts_with("players/") || relative.starts_with("worlds/data/"))
+            && relative.ends_with(".bin") =>
+        {
             PlayerRecord::decode(bytes)?;
             Ok(())
         }
@@ -1306,6 +1309,7 @@ mod tests {
         #[cfg(unix)]
         {
             use std::os::unix::fs::symlink;
+            std::fs::create_dir_all(root.join("worlds")).unwrap();
             let link = root.join(PLAYERS_DIR);
             symlink(std::env::temp_dir(), &link).unwrap();
             assert!(prepare_data_paths(&config).is_err());
@@ -1324,7 +1328,15 @@ mod tests {
 
     fn seeded_root(tag: &str) -> (PathBuf, PlayerRecord) {
         let root = temp_root(tag);
-        for directory in ["world", PLAYERS_DIR, "plugins", "logs", BACKUPS_DIR] {
+        for directory in [
+            "worlds/world",
+            "worlds/nether",
+            "worlds/end",
+            PLAYERS_DIR,
+            "plugins",
+            "logs",
+            "backups",
+        ] {
             fs::create_dir_all(root.join(directory)).unwrap();
         }
         fs::write(
