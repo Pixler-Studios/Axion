@@ -353,7 +353,16 @@ pub fn prepare_data_paths(config: &ServerConfig) -> Result<(), String> {
             config.data_root.display()
         ));
     }
-    for name in ["world", PLAYERS_DIR, "plugins", "logs", "backups"] {
+    for name in [
+        "worlds",
+        "worlds/world",
+        "worlds/nether",
+        "worlds/end",
+        PLAYERS_DIR,
+        "plugins",
+        "logs",
+        "backups",
+    ] {
         let relative = Path::new(name);
         config.resolve_data_path(relative)?;
         reject_symlinks(&config.data_root, relative)?;
@@ -859,7 +868,7 @@ fn validate_backup_path(path: &str) -> Result<(), String> {
         || path == "permissions.json"
         || path == "ops.json"
         || path.starts_with("players/")
-        || path.starts_with("world/");
+        || path.starts_with("worlds/");
     let components = Path::new(path)
         .components()
         .all(|part| matches!(part, Component::Normal(_)));
@@ -887,7 +896,10 @@ fn collect_backup_files(root: &Path) -> Result<BTreeMap<String, Vec<u8>>, String
             add_backup_file(Path::new(name), &path, &mut files, &mut total)?;
         }
     }
-    for directory in [PLAYERS_DIR, "world"] {
+    if root.join("worlds").is_dir() {
+        walk_backup_dir(root, Path::new("worlds"), &mut files, &mut total, 0)?;
+    }
+    for directory in [PLAYERS_DIR] {
         let base = root.join(directory);
         if base.is_dir() {
             walk_backup_dir(root, Path::new(directory), &mut files, &mut total, 0)?;
@@ -1254,7 +1266,16 @@ mod tests {
         let _ = fs::remove_dir_all(&root);
         prepare_data_paths(&config).unwrap();
 
-        for name in ["world", PLAYERS_DIR, "plugins", "logs", "backups"] {
+        for name in [
+            "worlds",
+            "worlds/world",
+            "worlds/nether",
+            "worlds/end",
+            PLAYERS_DIR,
+            "plugins",
+            "logs",
+            "backups",
+        ] {
             let path = root.join(name);
             assert!(path.is_dir());
             #[cfg(unix)]

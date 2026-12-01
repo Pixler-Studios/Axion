@@ -35,7 +35,7 @@ cargo build --release
 ./target/release/axion
 ```
 
-On first launch Axion writes `server.toml` in the working directory. Connect a vanilla 26.3 client to `localhost:25565`. Type `stop` in the server console to shut down gracefully.
+On first launch Axion writes `server.toml` in the working directory if it does not exist. On startup Axion also creates required data directories under the configured `data-root` (including `plugins/`, `worlds/world/`, `worlds/nether/`, `worlds/end/`, `players/`, `logs/`, and `backups/`) if they are missing. Connect a vanilla 26.3 client to `localhost:25565`. Type `stop` in the server console to shut down gracefully.
 
 Useful options:
 

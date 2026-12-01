@@ -3086,7 +3086,16 @@ mod tests {
         let mut config = ServerConfig::default();
         config.data_root = directory.clone();
         assert!(prepare_data_paths(&config).is_ok());
-        for name in ["world", "players", "plugins", "logs", "backups"] {
+        for name in [
+            "worlds",
+            "worlds/world",
+            "worlds/nether",
+            "worlds/end",
+            "players",
+            "plugins",
+            "logs",
+            "backups",
+        ] {
             assert!(directory.join(name).is_dir());
         }
         std::fs::remove_dir_all(&directory).unwrap();
