@@ -1562,7 +1562,7 @@ mod tests {
             BlockState::by_key("minecraft:grass_block[snowy=true]"),
             Some(BlockState::from_id(8).unwrap())
         );
-        // Ids straight from the 26.3 data generator's blocks report.
+        // Ids verified against the 26.3 blocks report.
         for (key, id) in [
             ("minecraft:water", 89),
             ("minecraft:bedrock", 88),

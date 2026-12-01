@@ -29,7 +29,7 @@ version policy is in [COMPATIBILITY.md](COMPATIBILITY.md); research-only work is
   `libcurl-devel` and `glibc-devel`. Package names are examples; the link names above are the
   requirement.
 
-- No crates.io dependencies: `Cargo.lock` contains only the seven local workspace crates. The
+- No crates.io dependencies: `Cargo.lock` contains only the eight local workspace crates. The
   verified build command is `cargo build --release --workspace --locked --offline`.
 
 The supported workflow is Rust and low-level C only. **Do not add Python, JavaScript, shell
