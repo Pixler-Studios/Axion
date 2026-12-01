@@ -446,39 +446,26 @@ impl CommandDispatcher {
         dispatcher
             .register_permission(
                 "op",
-                "op <uuid> [level] - grant an operator level (1..=4)",
+                "op <uuid> - grant operator (full permissions)",
                 "axion.command.op",
                 |ctx| {
-                    let mut parts = ctx.args().splitn(3, char::is_whitespace);
+                    let mut parts = ctx.args().splitn(2, char::is_whitespace);
                     let Some(uuid_text) = parts.next().filter(|value| !value.is_empty()) else {
-                        ctx.reply("Usage: op <uuid> [level]");
+                        ctx.reply("Usage: op <uuid>");
                         return CommandOutcome::handled();
                     };
                     let Some(uuid) = crate::auth::parse_player_uuid(uuid_text) else {
                         ctx.reply("Operator target must be a UUID");
                         return CommandOutcome::handled();
                     };
-                    let level = match parts
-                        .next()
-                        .unwrap_or("2")
-                        .trim()
-                        .parse::<u8>()
-                        .ok()
-                        .filter(|level| (1..=4).contains(level))
-                    {
-                        Some(level) => level,
-                        None => {
-                            ctx.reply("Operator level must be in 1..=4");
-                            return CommandOutcome::handled();
-                        }
-                    };
+                    let level = 4;
                     let name = player_name_by_uuid(ctx.shared(), uuid)
                         .unwrap_or_else(|| format_uuid(uuid));
                     let result = ctx.shared().with_permissions(|permissions| {
                         permissions.set_operator(uuid, &name, level)
                     });
                     match result {
-                        Ok(()) => ctx.reply(&format!("Opped {name} at level {level}")),
+                        Ok(()) => ctx.reply(&format!("Opped {name}")),
                         Err(error) => ctx.reply(&format!("Could not save operator: {error}")),
                     }
                     CommandOutcome::handled()

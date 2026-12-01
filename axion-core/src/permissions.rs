@@ -741,24 +741,17 @@ impl PermissionState {
         if matches!(source, CommandSource::Console) {
             return PermissionDecision::AllowedAsConsole;
         }
+        // Operators can do all commands.
+        if let Some(uuid) = uuid {
+            if self.ops.get(uuid).is_some() {
+                return PermissionDecision::Allowed;
+            }
+        }
         let graph_decision = self.graph.check(uuid, node);
         if graph_decision.is_allowed() || graph_decision == PermissionDecision::ExplicitDeny {
             return graph_decision;
         }
-        let Some(uuid) = uuid else {
-            return graph_decision;
-        };
-        let Some(entry) = self.ops.get(uuid) else {
-            return graph_decision;
-        };
-        if OperatorStore::level_nodes(entry.level)
-            .iter()
-            .any(|pattern| matches_node(pattern, node))
-        {
-            PermissionDecision::Allowed
-        } else {
-            graph_decision
-        }
+        graph_decision
     }
 
     /// Adds or updates an operator.
